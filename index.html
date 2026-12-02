@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1a">
+  <meta name="description" content="NyAISaathi explains legal documents in plain language, links findings to source passages, and supports Bengali and Hindi translation.">
+  <title>NyAISaathi — Legal clarity, made accessible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="NyAISaathi home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 5v27M10 11h20M12 11l-7 12h14L12 11Zm16 0-7 12h14L28 11ZM12 34h16M5 23c1 4 3.3 6 7 6s6-2 7-6M21 23c1 4 3.3 6 7 6s6-2 7-6"/></svg>
+        </span>
+        <span><strong>NyAISaathi</strong><small>Legal clarity, made accessible</small></span>
+      </a>
+
+      <div class="sidebar-caption">YOUR WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" type="button" data-view="home"><span class="nav-glyph">⌂</span><span>Home</span></button>
+        <button class="nav-item" type="button" data-view="overview"><span class="nav-glyph">▤</span><span>Document overview</span></button>
+        <button class="nav-item" type="button" data-view="life"><span class="nav-glyph">◷</span><span>Legal Life Map</span></button>
+        <button class="nav-item" type="button" data-view="verify"><span class="nav-glyph">⌕</span><span>Evidence &amp; verification</span></button>
+        <button class="nav-item" type="button" data-view="compare"><span class="nav-glyph">⇄</span><span>Document comparison</span></button>
+        <button class="nav-item" type="button" data-view="ask"><span class="nav-glyph">✳</span><span>Ask your document</span></button>
+        <button class="nav-item" type="button" data-view="glossary"><span class="nav-glyph">Aa</span><span>Legal glossary</span></button>
+        <button class="nav-item" type="button" data-view="family"><span class="nav-glyph">♡</span><span>Family support</span></button>
+        <button class="nav-item" type="button" data-view="lawyer"><span class="nav-glyph">☷</span><span>Advocate preparation</span></button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="note-icon">i</span>
+        <div><strong>Clarity, not legal advice</strong><p>Use this workspace to understand a document and prepare questions for a qualified advocate.</p></div>
+      </div>
+      <div class="sidebar-footer"><span class="privacy-indicator"></span><div><strong>Private session</strong><small>Documents are processed for this request, not stored as case files.</small></div></div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu" id="menuToggle" type="button" aria-label="Open navigation">☰</button>
+          <div class="crumb"><span>Workspace</span><span class="crumb-divider">/</span><strong id="breadcrumbTitle">Home</strong></div>
+        </div>
+        <div class="topbar-right">
+          <div class="connection-pill" id="apiStatus"><span class="connection-dot"></span><span>Checking services</span></div>
+          <label class="language-picker"><span>Explain in</span><select id="targetLanguage" aria-label="Choose explanation language"><option value="en-IN" selected>English</option><option value="bn-IN">বাংলা</option><option value="hi-IN">हिन्दी</option></select></label>
+        </div>
+      </header>
+
+      <main class="page-content" id="home">
+        <section class="hero-section" id="heroSection">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> YOUR LEGAL DOCUMENT COMPANION</div>
+            <h1>Understand the document.<br><em>Know what to ask.</em></h1>
+            <p>Turn complicated legal paperwork into clear explanations, source-linked facts and practical questions — in a language you understand.</p>
+            <div class="hero-tags"><span>English</span><span>বাংলা Bengali</span><span>हिन्दी Hindi</span><span>Evidence-linked</span></div>
+            <div class="hero-actions"><button class="btn btn-primary" type="button" data-scroll="uploadPanel">Analyse a document <span>↗</span></button><button class="btn btn-light" id="demoBtn" type="button">Explore fictional sample</button></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div>
+            <div class="art-sheet">
+              <div class="art-sheet-top"><span class="art-file-icon">▤</span><span>DOCUMENT INSIGHT</span><span class="art-status"></span></div>
+              <div class="art-sheet-title">What this order says</div>
+              <div class="art-line w-90"></div><div class="art-line w-68"></div>
+              <div class="art-highlight"><span>✓</span><div><b>Source passage matched</b><small>Page 02 · Original text available</small></div></div>
+              <div class="art-line w-82"></div><div class="art-line w-55"></div>
+              <div class="art-sheet-foot"><span>FACTS, NOT ASSUMPTIONS</span><span>✦</span></div>
+            </div>
+            <div class="floating-tag tag-language"><b>অ / अ</b><span>Language access</span></div>
+            <div class="floating-tag tag-source"><b>✓</b><span>Traceable to source</span></div>
+          </div>
+        </section>
+
+        <section class="trust-strip" aria-label="Platform principles">
+          <div><span class="trust-icon mint">⌑</span><span><strong>Privacy-conscious</strong><small>Uploads are not saved as case files.</small></span></div>
+          <div><span class="trust-icon blue">◎</span><span><strong>Source-linked</strong><small>Inspect the passage behind a finding.</small></span></div>
+          <div><span class="trust-icon amber">⚑</span><span><strong>Honest uncertainty</strong><small>Unclear points are flagged, not guessed.</small></span></div>
+        </section>
+
+        <section class="upload-layout" id="uploadPanel">
+          <article class="panel upload-panel">
+            <div class="panel-heading">
+              <div><div class="section-eyebrow">01 / START HERE</div><h2>Bring your paperwork.</h2><p>Upload an FIR, chargesheet, bail order or other court-related document.</p></div>
+              <span class="heading-icon">↥</span>
+            </div>
+            <div class="drop-zone" id="dropZone" tabindex="0" role="button" aria-label="Choose legal documents">
+              <input id="fileInput" type="file" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp,.tif,.tiff" multiple hidden>
+              <span class="upload-icon"><svg viewBox="0 0 32 32"><path d="M16 21V6m0 0-5 5m5-5 5 5M6 20v6h20v-6"/></svg></span>
+              <strong>Drag your documents here</strong>
+              <span class="drop-subtext">or <button class="text-button" id="browseBtn" type="button">browse files</button></span>
+              <small>PDF · DOCX · TXT · JPG · PNG · WEBP · up to 3 documents / 15 MB total</small>
+            </div>
+            <div class="file-list" id="fileList" aria-live="polite"><div class="empty-files">Your selected documents will appear here.</div></div>
+            <div class="upload-options">
+              <label><span>Document language</span><select id="sourceLanguage"><option value="en-IN">English</option><option value="bn-IN">Bengali</option><option value="hi-IN">Hindi</option></select></label>
+              <label><span>What would you like to understand?</span><select id="documentPurpose"><option value="general">The whole document</option><option value="dates">Dates and appearances</option><option value="conditions">Conditions and restrictions</option><option value="terms">Legal terminology</option></select></label>
+            </div>
+            <div class="upload-actions"><button class="btn btn-primary" id="analyzeBtn" type="button">Analyse document <span>↗</span></button><button class="btn btn-outline" type="button" data-demo="true">Try sample instead</button></div>
+            <div class="feedback-message" id="uploadFeedback" hidden></div>
+            <div class="loading-panel" id="uploadLoading" hidden><span class="spinner"></span><div><strong id="loadingTitle">Reading your document</strong><small id="loadingDetail">Extracting text and preparing source-linked analysis…</small><div class="progress-track"><span></span></div></div></div>
+            <p class="upload-privacy">Use fictional or anonymised files for public demonstrations. When AI is used, relevant extracted text is sent to Sarvam for processing.</p>
+          </article>
+          <aside class="upload-aside">
+            <article class="panel how-panel"><div class="section-eyebrow">HOW NYAYASAATHI WORKS</div><h3>From legal language<br>to everyday clarity.</h3>
+              <div class="step-row"><span>1</span><div><strong>Read the original</strong><small>Extract text from digital files and scans.</small></div></div>
+              <div class="step-row"><span>2</span><div><strong>Explain what it says</strong><small>Bring facts, dates, obligations and terms into focus.</small></div></div>
+              <div class="step-row"><span>3</span><div><strong>Show what needs checking</strong><small>Trace findings to a passage and flag uncertainty.</small></div></div>
+            </article>
+            <article class="language-callout"><div class="language-symbol">অ <span>अ</span></div><div><strong>Language should never be a barrier.</strong><p>Translate explanations and extracted text into Bengali or Hindi while keeping original evidence available.</p></div></article>
+          </aside>
+        </section>
+
+        <section class="module-intro" aria-label="Platform modules">
+          <div><div class="section-eyebrow">YOUR LEGAL DOCUMENT WORKSPACE</div><h2>Eight ways to understand what matters.</h2></div>
+          <p>Every module uses the same uploaded document, so findings stay connected instead of becoming isolated AI answers.</p>
+        </section>
+        <section class="module-preview-grid">
+          <article><span class="module-icon mint">▤</span><strong>Document Overview</strong><p>Plain-language summary, facts, dates and attention flags.</p></article>
+          <article><span class="module-icon blue">◷</span><strong>Legal Life Map</strong><p>Stated responsibilities, restrictions and discussion checklist.</p></article>
+          <article><span class="module-icon lilac">⌕</span><strong>Evidence &amp; Verification</strong><p>Clickable source passages, pages and verification status.</p></article>
+          <article><span class="module-icon amber">⇄</span><strong>Document Comparison</strong><p>Repeated information and differing extracted values.</p></article>
+          <article><span class="module-icon blue">✳</span><strong>Ask Your Document</strong><p>Document-grounded questions with source quotations.</p></article>
+          <article><span class="module-icon mint">Aa</span><strong>Contextual Legal Glossary</strong><p>Terms found in the document plus general learning notes.</p></article>
+          <article><span class="module-icon lilac">♡</span><strong>Family Support Mode</strong><p>Simplified explanations, translation and voice playback.</p></article>
+          <article><span class="module-icon amber">☷</span><strong>Advocate Preparation</strong><p>Questions and points to take to a qualified advocate.</p></article>
+        </section>
+
+        <section class="workspace-section" id="resultsSection" hidden>
+          <div class="workspace-heading">
+            <div><div class="section-eyebrow">02 / YOUR DOCUMENT WORKSPACE</div><h2>Your document, <em>decoded.</em></h2><p>Explore the findings, inspect the evidence and prepare your next conversation.</p></div>
+            <div class="workspace-actions"><button class="btn btn-outline btn-small" id="shareBtn" type="button">Copy safe summary</button><button class="btn btn-outline btn-small" id="speakBtn" type="button">▶ Listen</button><button class="btn btn-primary btn-small" id="translateBtn" type="button">Translate summary ↗</button></div>
+          </div>
+          <div class="document-toolbar"><div class="document-selector" id="documentSelector"></div><div class="document-meta" id="docMeta"></div></div>
+          <div class="translation-banner" id="translationBanner" hidden><span>文</span><div><strong id="translationStatus">Translated explanation</strong><small>Source quotations are retained in their original wording for checking.</small></div><button class="text-button" id="showOriginalBtn" type="button">Show original</button></div>
+          <nav class="module-tabs" role="tablist" aria-label="Document tools">
+            <button class="module-tab active" type="button" data-tab="overview" role="tab">▤ <span>Overview</span></button>
+            <button class="module-tab" type="button" data-tab="life" role="tab">◷ <span>Life Map</span></button>
+            <button class="module-tab" type="button" data-tab="verify" role="tab">⌕ <span>Evidence</span></button>
+            <button class="module-tab" type="button" data-tab="compare" role="tab">⇄ <span>Compare</span></button>
+            <button class="module-tab" type="button" data-tab="ask" role="tab">✳ <span>Ask</span></button>
+            <button class="module-tab" type="button" data-tab="glossary" role="tab">Aa <span>Glossary</span></button>
+            <button class="module-tab" type="button" data-tab="family" role="tab">♡ <span>Family</span></button>
+            <button class="module-tab" type="button" data-tab="lawyer" role="tab">☷ <span>Advocate prep</span></button>
+          </nav>
+          <div class="workspace-layout"><div class="workspace-main" id="resultsContent" aria-live="polite"></div><aside class="insight-rail" id="insightRail"></aside></div>
+          <div class="workspace-disclaimer"><span>ⓘ</span><p>NyAISaathi is an information and accessibility tool, not a lawyer, court service or legal advice provider. A source match does not establish authenticity or legal correctness. Verify important points with a qualified advocate.</p><button class="text-button" id="printBtn" type="button">Print current view ↗</button></div>
+        </section>
+
+        <footer class="site-footer"><span>© 2026 NyAISaathi</span><span>Built for legal awareness, language access and informed conversations.</span><a href="#home">Back to top ↑</a></footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" type="button" aria-label="Close">×</button><div id="modalContent"></div></section></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
